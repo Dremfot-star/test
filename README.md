@@ -24,3 +24,10 @@
   "purpose": "..."
 }
 ```
+
+## 加密备份的密钥
+
+- `GameGuard-key.enc.json`：GameGuard 密钥的 **AES-256-CBC 加密备份**（PBKDF2-HMAC-SHA256 派生密钥，20 万次迭代，随机盐/IV）
+- 解密：`powershell -ExecutionPolicy Bypass -File decrypt-key.ps1`，按提示输入密码（也可用 -Password 参数）
+- **密码不在本仓库中**，需由密钥持有人单独保存；没有密码无法还原明文
+- 仓库即使公开，这里也只有密文，不等于把钥匙公开
