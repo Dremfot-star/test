@@ -1,0 +1,11 @@
+{
+    "format":  "gameguard-key-encrypted-v1",
+    "cipher":  "AES-256-CBC",
+    "kdf":  "PBKDF2-HMAC-SHA256",
+    "iterations":  200000,
+    "salt":  "Nvb27JmLRZ4R2OsWS5jwxA==",
+    "iv":  "GHGoHiB7EIprcXmk/0R1EA==",
+    "ciphertext":  "88VcGsR8Ituwjkp5id/zG3ds6JsbAvp/YBIkGHeyNIE=",
+    "created":  "2026-11-28T01:15:36.6309778+08:00",
+    "note":  "GameGuard 监管密钥（加密）；解密请用同目录 decrypt-key.ps1，密码不在仓库中。"
+}

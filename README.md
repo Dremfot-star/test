@@ -31,3 +31,8 @@
 - 解密：`powershell -ExecutionPolicy Bypass -File decrypt-key.ps1`，按提示输入密码（也可用 -Password 参数）
 - **密码不在本仓库中**，需由密钥持有人单独保存；没有密码无法还原明文
 - 仓库即使公开，这里也只有密文，不等于把钥匙公开
+
+## 部署包
+
+- `deploy-gameguard/`：完整部署包（脚本 + config.json + p + 加密密钥备份 + 部署说明）
+- 新设备直接 `git clone` 本仓库，进入 `deploy-gameguard` 运行 `install.ps1` 即可。

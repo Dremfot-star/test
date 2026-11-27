@@ -1,0 +1,58 @@
+{
+  "startTime": "00:00",
+  "endTime": "07:00",
+  "graceMinutes": 0,
+  "pollSeconds": 20,
+  "remindAgainMinutes": 5,
+  "dailyLimitMinutes": 0,
+  "offlineGraceMinutes": 10,
+  "warnAtMinutes": 120,
+  "roots": [
+    "F:\\Steam\\",
+    "D:\\SteamLibrary\\",
+    "F:\\miHoYo Launcher\\",
+    "F:\\Snap.Hutao.Remastered\\"
+  ],
+  "names": [
+    "steam.exe",
+    "steamwebhelper.exe",
+    "gameoverlayui.exe",
+    "HYP.exe",
+    "HYPHelper.exe",
+    "HYPWorker.exe",
+    "YuanShen.exe",
+    "GenshinImpact.exe",
+    "StarRail.exe",
+    "ZenlessZoneZero.exe",
+    "Snap.Hutao.Remastered.exe"
+  ],
+  "excludeFromPlaytime": [
+    "steam.exe",
+    "steamwebhelper.exe",
+    "gameoverlayui.exe",
+    "HYP.exe",
+    "HYPHelper.exe",
+    "HYPWorker.exe",
+    "Snap.Hutao.Remastered.exe"
+  ],
+  "labels": {
+    "steam.exe": "Steam",
+    "steamwebhelper.exe": "Steam",
+    "gameoverlayui.exe": "Steam",
+    "HYP.exe": "米哈游启动器",
+    "HYPHelper.exe": "米哈游启动器",
+    "HYPWorker.exe": "米哈游启动器",
+    "YuanShen.exe": "原神",
+    "GenshinImpact.exe": "原神",
+    "StarRail.exe": "崩坏：星穹铁道",
+    "ZenlessZoneZero.exe": "绝区零",
+    "Snap.Hutao.Remastered.exe": "胡桃工具箱"
+  },
+  "unrestrictedWeeklyWindow": null,
+  "allowedWindow": {
+    "startTime": "19:00",
+    "endTime": "24:00"
+  },
+  "blockClients": false,
+  "warnBeforeEndMinutes": 10
+}
