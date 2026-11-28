@@ -80,8 +80,12 @@ else                 { Write-Host '  状态   : 正常' -ForegroundColor Green }
 
 Write-Host ''
 $freeDay = Test-FreeTime -t $now
+if ($freeDay) { $allowedNow = $true }
 Write-Host '【可玩时段】' -ForegroundColor Cyan
-if ($cfg.allowedWindow) {
+if ($freeDay) {
+    $u = $cfg.unrestrictedWeeklyWindow
+    Write-Host ('  无限制时段：' + $u.startDay + ' ' + $u.startTime + ' - ' + $u.endDay + ' ' + $u.endTime + '（禁玩时段与时长上限均不生效）') -ForegroundColor Green
+} elseif ($cfg.allowedWindow) {
     $warnMin = 10
     if ($null -ne $cfg.warnBeforeEndMinutes) { $warnMin = [int]$cfg.warnBeforeEndMinutes }
     Write-Host ('  每天 ' + $cfg.allowedWindow.startTime + ' - ' + $cfg.allowedWindow.endTime + '；结束前 ' + $warnMin + ' 分钟提醒，到点准时结束')

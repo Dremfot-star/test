@@ -54,6 +54,8 @@ config.json 里的 roots / names 是“按本机盘符写死”的，换机器�
 其余项：
   startTime / endTime        禁止游戏的时段（本包为 00:00-07:00）
   allowedWindow              允许游戏的时段（19:00-24:00）
+  unrestrictedWeeklyWindow   无限制时段（本包为周六 00:00 - 周一 00:00，即周末全天开放；
+                             设为 null 即关闭；其他整段假期也可按此格式配置）
   dailyLimitMinutes          每日上限（0 = 不限）
   warnBeforeEndMinutes       结束前几分钟提醒（10）
   pollSeconds                检查间隔（20 秒）
@@ -69,7 +71,14 @@ config.json 里的 roots / names 是“按本机盘符写死”的，换机器�
   卸载：     powershell -ExecutionPolicy Bypass -File uninstall.ps1 （需密钥）
   测试通知： powershell -ExecutionPolicy Bypass -File reminder.ps1 -Title "测试" -Message "内容" -Accent warn
 
-六、已知限制（重要）
+六、周末规则
+----------------------------------------------------------------------
+当前配置为“周末全天开放”：unrestrictedWeeklyWindow = 周六 00:00 → 周一 00:00。
+在这段时间内，禁玩时段（00:00-07:00）和每日时长上限都不生效，
+周一 00:00 起自动恢复 19:00-24:00 的可玩时段。
+若想改为“周五晚开放”，把 startDay 改为 Friday、startTime 改为 18:00 即可。
+
+七、已知限制（重要）
 ----------------------------------------------------------------------
 - 这是“自我约束”工具，不是安全产品：本机用户直接结束 powershell 进程、
   删除启动项或整个目录即可绕过；密钥只提高“正规停用”的门槛。

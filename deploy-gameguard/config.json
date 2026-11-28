@@ -1,4 +1,4 @@
-{
+﻿{
   "startTime": "00:00",
   "endTime": "07:00",
   "graceMinutes": 0,
@@ -48,7 +48,12 @@
     "ZenlessZoneZero.exe": "绝区零",
     "Snap.Hutao.Remastered.exe": "胡桃工具箱"
   },
-  "unrestrictedWeeklyWindow": null,
+  "unrestrictedWeeklyWindow": {
+    "startDay": "Saturday",
+    "endDay": "Monday",
+    "startTime": "00:00",
+    "endTime": "00:00"
+  },
   "allowedWindow": {
     "startTime": "19:00",
     "endTime": "24:00"

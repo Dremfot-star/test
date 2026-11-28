@@ -327,10 +327,11 @@ while ($true) {
 
     $inWindow = Test-InWindow -Now $now
     if ($cfg.allowedWindow) { $allowedNow = (Test-AllowedTime -t $now) } else { $allowedNow = (-not $inWindow) }
-    $blockedNow = -not $allowedNow
 
-    # 无限制时段（默认周五 18:00 → 周日 07:00）
+    # 无限制时段（config.json 的 unrestrictedWeeklyWindow，可用来放周末）
     $free = Test-FreeTime -t $now
+    if ($free) { $allowedNow = $true }
+    $blockedNow = -not $allowedNow
     if ($free -ne $script:lastFree) {
         if ($null -ne $script:lastFree) {
             if ($free) { Write-Log ('进入无限制时段（{0} {1:HH:mm}），禁玩时段与时长上限均不生效' -f $now.DayOfWeek, $now) }
@@ -401,7 +402,7 @@ while ($true) {
     $warnBefore = 600
     if ($null -ne $cfg.warnBeforeEndMinutes) { $warnBefore = [double]$cfg.warnBeforeEndMinutes * 60 }
 
-    if ($blockTargets.Count -gt 0) {
+    if ($blockTargets.Count -gt 0 -and -not $free) {
         if ($allowedNow) {
             $endAt = Get-AllowedEndTime -t $now
             $remain = ($endAt - $now).TotalSeconds
