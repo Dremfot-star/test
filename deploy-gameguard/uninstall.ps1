@@ -61,10 +61,14 @@ Write-Host '== 删除启动文件夹快捷方式 ==' -ForegroundColor Cyan
 $startup = [Environment]::GetFolderPath('Startup')
 $lnk = Join-Path $startup 'GameGuard.lnk'
 if (Test-Path $lnk) { Remove-Item $lnk -Force; Write-Host ('  已删除：' + $lnk) }
+foreach ($extra in @('GameGuard-Chime.lnk', 'GameGuard-DisplayOff.lnk')) {
+    $x = Join-Path $startup $extra
+    if (Test-Path $x) { Remove-Item $x -Force; Write-Host ('  已删除：' + $x) }
+}
 else { Write-Host '  无启动快捷方式。' }
 
 Write-Host '== 结束看门狗与守卫 ==' -ForegroundColor Cyan
-foreach ($name in @('watchdog.ps1', 'game_guard.ps1')) {
+foreach ($name in @('watchdog.ps1', 'game_guard.ps1', 'hourly_chime.ps1', 'display_off.ps1')) {
     $n = 0
     foreach ($proc in (Get-CimInstance Win32_Process -Filter "Name='powershell.exe'")) {
         if ($proc.CommandLine -and $proc.CommandLine.Contains($name)) {

@@ -1,4 +1,4 @@
-﻿{
+{
   "startTime": "00:00",
   "endTime": "07:00",
   "graceMinutes": 0,
@@ -11,7 +11,8 @@
     "F:\\Steam\\",
     "D:\\SteamLibrary\\",
     "F:\\miHoYo Launcher\\",
-    "F:\\Snap.Hutao.Remastered\\"
+    "F:\\Snap.Hutao.Remastered\\",
+    "D:\\AzurPromilia\\"
   ],
   "names": [
     "steam.exe",
@@ -24,7 +25,8 @@
     "GenshinImpact.exe",
     "StarRail.exe",
     "ZenlessZoneZero.exe",
-    "Snap.Hutao.Remastered.exe"
+    "Snap.Hutao.Remastered.exe",
+    "AzurPromilia.exe"
   ],
   "excludeFromPlaytime": [
     "steam.exe",
@@ -33,7 +35,13 @@
     "HYP.exe",
     "HYPHelper.exe",
     "HYPWorker.exe",
-    "Snap.Hutao.Remastered.exe"
+    "Snap.Hutao.Remastered.exe",
+    "launcher.exe",
+    "uninstall.exe",
+    "manjuu_sdk_browser.exe",
+    "ACE-Service64.exe",
+    "ACE-Setup64.exe",
+    "UnityCrashHandler64.exe"
   ],
   "labels": {
     "steam.exe": "Steam",
@@ -46,7 +54,14 @@
     "GenshinImpact.exe": "原神",
     "StarRail.exe": "崩坏：星穹铁道",
     "ZenlessZoneZero.exe": "绝区零",
-    "Snap.Hutao.Remastered.exe": "胡桃工具箱"
+    "Snap.Hutao.Remastered.exe": "胡桃工具箱",
+    "AzurPromilia.exe": "蓝色星原：旅谣",
+    "launcher.exe": "蓝色星原启动器",
+    "ACE-Service64.exe": "反作弊服务",
+    "ACE-Setup64.exe": "反作弊安装",
+    "manjuu_sdk_browser.exe": "蛮啾SDK",
+    "UnityCrashHandler64.exe": "Unity崩溃处理",
+    "uninstall.exe": "卸载程序"
   },
   "unrestrictedWeeklyWindow": {
     "startDay": "Saturday",
@@ -59,5 +74,13 @@
     "endTime": "24:00"
   },
   "blockClients": false,
-  "warnBeforeEndMinutes": 10
+  "warnBeforeEndMinutes": 10,
+  "hourlyChime": {
+    "enabled": true,
+    "sound": "C:\\Windows\\Media\\chimes.wav",
+    "toast": true,
+    "quietHours": [
+      "23:00-08:00"
+    ]
+  }
 }

@@ -50,7 +50,7 @@ $pauseFile = Join-Path $logDir 'paused.flag'
 Write-Host '已写入暂停标记（paused.flag），看门狗不会再拉起守卫。' -ForegroundColor Green
 
 # 先停看门狗，再停守卫，避免互相拉起
-foreach ($name in @('watchdog.ps1', 'game_guard.ps1')) {
+foreach ($name in @('watchdog.ps1', 'game_guard.ps1', 'hourly_chime.ps1', 'display_off.ps1')) {
     $n = 0
     foreach ($proc in (Get-CimInstance Win32_Process -Filter "Name='powershell.exe'")) {
         if ($proc.CommandLine -and $proc.CommandLine.Contains($name)) {

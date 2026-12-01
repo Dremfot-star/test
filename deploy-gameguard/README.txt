@@ -97,3 +97,44 @@ watchdog.ps1 每 20 秒写一次心跳，并检查守卫心跳（playtime.json�
 两者都用单实例互斥量，不会重复启动。
 用 stop.ps1 暂停时写入 paused.flag，两者都会停止且不再互相拉起；
 install.ps1 会删除该标记并恢复。
+
+八、整点报时（2026-11-30 新增）
+-------------------------------
+hourly_chime.ps1：每到整点（如 15:00:00）播放钟声 + 一条系统通知"现在是 15:00"。
+  · 声音：默认 C:\Windows\Media\chimes.wav（可换任意 wav）
+  · 通知：走 GameGuard 的通知身份（AUMID），与守卫提醒同一套
+  · 安静时段：默认 23:00-08:00 不响
+  · 休眠错过整点超过 2 分钟则不补报，避免醒来一次连着响
+  · 单实例：用 %LOCALAPPDATA%\GameGuard\chime.lock 文件独占锁，
+    重复启动会直接退出（日志写"已有报时实例在运行"）
+
+配置（config.json）：
+  "hourlyChime": {
+    "enabled": true,
+    "sound": "C:\\Windows\\Media\\chimes.wav",
+    "toast": true,
+    "quietHours": ["23:00-08:00"]
+  }
+  · 只响不弹通知：toast 改 false
+  · 全天都响：quietHours 改成 []
+  · 换铃声：sound 指向别的 .wav（C:\Windows\Media\ 里很多）
+  · 彻底关闭：enabled 改 false
+
+自启：Startup\GameGuard-Chime.lnk（install.ps1 会自动重建）
+手动测试：powershell -ExecutionPolicy Bypass -File hourly_chime.ps1 -Test
+查看计划：powershell -ExecutionPolicy Bypass -File hourly_chime.ps1 -DryRun
+日志：%LOCALAPPDATA%\GameGuard\chime.log
+
+九、监控名单更新记录
+--------------------
+2026-12-02：加入《蓝色星原：旅谣》
+  · 安装目录：D:\AzurPromilia\（整目录纳入 roots，目录下任何 exe 都算游戏）
+  · 游戏本体：AzurPromilia.exe（同时按进程名兜底，防止路径变动）
+  · 不拦不算（只识别、不结束、不计时长）：
+      launcher.exe（启动器，方便更新游戏）
+      ACE-Service64.exe / ACE-Setup64.exe（反作弊，杀了游戏会报错）
+      manjuu_sdk_browser.exe（蛮啾 SDK 内嵌浏览器）
+      UnityCrashHandler64.exe（崩溃处理）
+      uninstall.exe（卸载程序）
+  · 规则与其它游戏完全一致：19:00-24:00 可玩；禁玩时段检测到即结束；
+    时长照常累计；启动器不拦截。

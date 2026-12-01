@@ -82,10 +82,33 @@ $wd = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
 $gd = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
     Where-Object { $_.CommandLine -and $_.CommandLine.Contains('game_guard.ps1') })
 
+# ---- 整点报时 ----
+$chime = Join-Path $root 'hourly_chime.ps1'
+$chimeLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'GameGuard-Chime.lnk'
+if (Test-Path $chime) {
+    $ws2 = New-Object -ComObject WScript.Shell
+    $l2 = $ws2.CreateShortcut($chimeLnk)
+    $l2.TargetPath = $psExe
+    $l2.Arguments = ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $chime)
+    $l2.WorkingDirectory = $root
+    $l2.WindowStyle = 7
+    $l2.Description = 'GameGuard：整点报时'
+    $l2.Save()
+    $ch0 = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
+        Where-Object { $_.CommandLine -and $_.CommandLine.Contains('hourly_chime.ps1') })
+    if ($ch0.Count -eq 0) {
+        Start-Process -FilePath $psExe -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $chime) -WindowStyle Hidden | Out-Null
+        Start-Sleep -Seconds 2
+    }
+}
+$ch = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
+    Where-Object { $_.CommandLine -and $_.CommandLine.Contains('hourly_chime.ps1') })
+
 Write-Host ''
 Write-Host ('自启方式：' + $method)
 Write-Host ('看门狗  ：' + $wd.Count + ' 个')
 Write-Host ('守卫    ：' + $gd.Count + ' 个')
+Write-Host ('整点报时：' + $ch.Count + ' 个' + $(if (Test-Path $chimeLnk) { '（已加入自启）' } else { '' }))
 
 $beat = Join-Path $logDir 'watchdog.beat'
 $state = Join-Path $logDir 'playtime.json'

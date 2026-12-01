@@ -107,6 +107,16 @@ $wd = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
 $gd = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
     Where-Object { $_.CommandLine -and $_.CommandLine.Contains('game_guard.ps1') })
 Write-Host ('  看门狗   : ' + $wd.Count + ' 个' + $(if (Test-Path $beatFile) { '，心跳 ' + (Get-Item $beatFile).LastWriteTime.ToString('HH:mm:ss') } else { '' }))
+$ch = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
+    Where-Object { $_.CommandLine -and $_.CommandLine.Contains('hourly_chime.ps1') })
+$hcCfg = $cfg.hourlyChime
+$chimeText = '未配置'
+if ($hcCfg) {
+    $chimeText = $(if ($hcCfg.enabled) { '已启用' } else { '已禁用' })
+    if ($hcCfg.quietHours) { $chimeText += '，安静时段 ' + (@($hcCfg.quietHours) -join '/') }
+}
+$nextHour = (Get-Date).Date.AddHours((Get-Date).Hour).AddHours(1)
+Write-Host ('  整点报时 : ' + $ch.Count + ' 个，' + $chimeText + '，下次 ' + $nextHour.ToString('HH:mm'))
 Write-Host ('  守卫     : ' + $gd.Count + ' 个' + $(if (Test-Path $stateFile) { '，心跳 ' + (Get-Item $stateFile).LastWriteTime.ToString('HH:mm:ss') } else { '' }))
 if (Test-Path $beatFile) {
     $age = ($now - (Get-Item $beatFile).LastWriteTime).TotalSeconds
